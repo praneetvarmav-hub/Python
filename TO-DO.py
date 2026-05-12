@@ -2,10 +2,13 @@ import os
 def add_task():
    task=input("enter the task: ")
    if os.path.exists("tasks.txt"):
-       f=open("tasks.txt","a")
-       f.write(task)
+       f=open("tasks.txt","r")
+       line=f.readlines()
+       line.append(task+ "\n")
+       with open("tasks.txt","w")as f:
+           f.writelines(line)
        
-       f.seek(0)
+       
        f.close()
    else:
        f=open("tasks.txt","w")
@@ -15,8 +18,8 @@ def add_task():
 def view_tasks():
     if os.path.exists("tasks.txt"):
        f=open("tasks.txt","r")
-       content=f.read()
-       print(content)
+       content=f.readlines()
+       print(content +"\n")
     else:
         print("no tasks recorded")
         
